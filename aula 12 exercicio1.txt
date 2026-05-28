@@ -1,0 +1,51 @@
+nclude <stdio.h>
+#include <math.h>
+#include <stdbool.h>
+
+float calcular_distancia(float x1, float y1, float x2, float y2) {
+    return sqrt(pow(x2 - x1, 2) + pow(y2 - y1, 2));
+}
+
+int main() {
+ 
+    float x[4];
+    float y[4];
+    
+    printf("--- Entrada de Coordenadas del Quadrilátero ---\n");
+    for (int i = 0; i < 4; i++) {
+        printf("Digite as coordenadas (X Y) do Vértice %d: ", i + 1);
+        scanf("%f %f", &x[i], &y[i]);
+    }
+
+    float lado1 = calcular_distancia(x[0], y[0], x[1], y[1]); // V1 para V2
+    float lado2 = calcular_distancia(x[1], y[1], x[2], y[2]); // V2 para V3
+    float lado3 = calcular_distancia(x[2], y[2], x[3], y[3]); // V3 para V4
+    float lado4 = calcular_distancia(x[3], y[3], x[0], y[0]); // V4 para V1
+
+    // Cálculo os das duas diagonais
+    float diagonal1 = calcular_distancia(x[0], y[0], x[2], y[2]); // V1 para V3
+    float diagonal2 = calcular_distancia(x[1], y[1], x[3], y[3]); // V2 para V4
+
+    printf("\n--- Comprimento dos Lados ---\n");
+    printf("Lado 1 (V1 -> V2): %.2f\n", lado1);
+    printf("Lado 2 (V2 -> V3): %.2f\n", lado2);
+    printf("Lado 3 (V3 -> V4): %.2f\n", lado3);
+    printf("Lado 4 (V4 -> V1): %.2f\n", lado4);
+    
+    float epsilon = 0.0001; 
+
+    bool lados_iguais = (fabs(lado1 - lado2) < epsilon && 
+                         fabs(lado2 - lado3) < epsilon && 
+                         fabs(lado3 - lado4) < epsilon);
+                         
+    bool diagonais_iguais = (fabs(diagonal1 - diagonal2) < epsilon);
+
+    printf("\n--- Resultado ---\n");
+    if (lados_iguais && diagonais_iguais) {
+        printf("A figura formada por esses vértices É um quadrado.\n");
+    } else {
+        printf("A figura formada por esses vértices NÃO é um quadrado.\n");
+    }
+
+    return 0;
+}
